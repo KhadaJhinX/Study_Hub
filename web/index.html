@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="theme-color"
+      content="#f6f6f7"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#161618"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>KJ云学习</title>
+    <!-- 站点图标：使用本地静态资源，不再用内联 SVG data URI -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <!-- 字体异步加载：断网时立刻回落到系统字体，不阻塞首屏 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/assets/app.css" />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-dash" viewBox="0 0 24 24">
+        <path d="M4 13h6V4H4v9zm0 7h6v-5H4v5zm10 0h6v-9h-6v9zm0-16v5h6V4h-6z" />
+      </symbol>
+      <symbol id="i-progress" viewBox="0 0 24 24">
+        <path
+          d="M4 19h16v2H4v-2zM6 10h3v7H6v-7zm4.5-5h3v12h-3V5zM15 13h3v4h-3v-4z"
+        />
+      </symbol>
+      <symbol id="i-rotate" viewBox="0 0 24 24">
+        <path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" />
+      </symbol>
+      <symbol id="i-week" viewBox="0 0 24 24">
+        <path
+          d="M4 4h16v3H4V4zm0 5h3v4H4V9zm4.5 0h3v4h-3V9zM13 9h3v4h-3V9zm4.5 0H20v4h-2.5V9zM4 15h3v4H4v-4zm4.5 0h3v4h-3v-4zm4.5 0h3v4h-3v-4zm4.5 0H20v4h-2.5v-4z"
+        />
+      </symbol>
+      <symbol id="i-text" viewBox="0 0 24 24">
+        <path
+          d="M5 3h11l4 4v14H5V3zm2 2v14h11V9h-4V5H7zm2 6h7v2H9v-2zm0 4h7v2H9v-2z"
+        />
+      </symbol>
+      <symbol id="i-cfg" viewBox="0 0 24 24">
+        <path
+          d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"
+        />
+        <path
+          d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.3-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.5 2 3.4 2.3-1c.5.4 1 .8 1.7 1l.4 2.6h4l.4-2.6c.6-.2 1.2-.6 1.7-1l2.3 1 2-3.4-2-1.5z"
+        />
+      </symbol>
+      <symbol id="i-data" viewBox="0 0 24 24">
+        <path
+          d="M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zm8 6.5V12c0 1.7-3.6 3-8 3s-8-1.3-8-3V9.5C5.6 10.7 8.6 11.3 12 11.3s6.4-.6 8-1.8zM4 15.5C5.6 16.7 8.6 17.3 12 17.3s6.4-.6 8-1.8V18c0 1.7-3.6 3-8 3s-8-1.3-8-3v-2.5z"
+        />
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path
+          d="M11 3h2v9l3-3 1.4 1.4L12 16.8 6.6 10.4 8 9l3 3V3zM5 18h14v3H5v-3z"
+        />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <path d="M8 3h9l4 4v12H8V3zm2 2v12h9V9h-4V5h-5zM4 7h2v13h9v2H4V7z" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <path
+          d="M7 10V8a5 5 0 0 1 10 0v2h2v11H5V10h2zm2 0h6V8a3 3 0 0 0-6 0v2zm3 4a1.8 1.8 0 0 0-1 3.3V19h2v-1.7A1.8 1.8 0 0 0 12 14z"
+        />
+      </symbol>
+    </svg>
+
+    <div class="login-mask hidden" id="loginMask">
+      <form class="login-card" id="loginForm" autocomplete="off">
+        <div class="brand-mark">
+          <img src="/avatar-256.png" alt="KJ云学习" width="256" height="256" />
+        </div>
+        <h1 id="loginTitle">KJ云学习</h1>
+        <p class="muted" id="loginHint">登录后查看你的学习进度</p>
+        <input
+          type="text"
+          id="loginUser"
+          placeholder="用户名 / 邮箱"
+          autocomplete="username"
+        />
+        <input
+          type="email"
+          id="loginEmail"
+          class="hidden"
+          placeholder="邮箱"
+          autocomplete="email"
+        />
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="密码"
+          autocomplete="current-password"
+        />
+        <div class="code-row hidden" id="loginCodeRow">
+          <input
+            type="text"
+            id="loginCode"
+            placeholder="邮箱验证码"
+            inputmode="numeric"
+            maxlength="10"
+            autocomplete="one-time-code"
+          />
+          <button class="btn ghost" type="button" id="loginCodeBtn">
+            获取验证码
+          </button>
+        </div>
+        <button class="btn primary block" type="submit" id="loginSubmit">
+          登录
+        </button>
+        <p class="err" id="loginError"></p>
+        <p class="hint" id="loginSwitch"></p>
+      </form>
+    </div>
+
+    <div class="app" id="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <span class="dot"><img src="/avatar-256.png" alt="" width="256" height="256" /></span>
+          <div>
+            <strong>KJ云学习</strong>
+            <small>KJ Cloud Study</small>
+          </div>
+        </div>
+        <nav class="nav" id="nav">
+          <a data-view="dashboard" class="active"
+            ><svg><use href="#i-dash" /></svg><span>学习总览</span></a
+          >
+          <a data-view="rotation"
+            ><svg><use href="#i-rotate" /></svg><span>今日记录</span></a
+          >
+          <a data-view="progress"
+            ><svg><use href="#i-progress" /></svg><span>进度更新</span></a
+          >
+          <a data-view="week"
+            ><svg><use href="#i-week" /></svg><span>一周视图</span></a
+          >
+          <a data-view="config"
+            ><svg><use href="#i-cfg" /></svg><span>配置中心</span></a
+          >
+          <a data-view="data"
+            ><svg><use href="#i-data" /></svg><span>数据管理</span></a
+          >
+        </nav>
+        <div class="side-foot">
+          <div class="pill" id="connPill"><i></i><span>连接中…</span></div>
+          <small id="verText"></small>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="titles">
+            <h2 id="pageTitle">总览</h2>
+            <p class="muted" id="pageSub">学习进度与节奏一览</p>
+          </div>
+          <div class="actions">
+            <input type="date" id="datePicker" class="date-input" />
+            <button class="icon-btn" id="refreshBtn" title="刷新">
+              <svg><use href="#i-refresh" /></svg>
+            </button>
+          </div>
+        </header>
+        <div class="view" id="view"></div>
+      </main>
+    </div>
+
+    <!-- 移动端底部标签栏：拇指可达，替代抽屉式菜单 -->
+    <nav class="tabbar" id="tabbar">
+      <a data-view="dashboard"
+        ><svg><use href="#i-dash" /></svg><span>总览</span></a
+      >
+      <a data-view="rotation"
+        ><svg><use href="#i-rotate" /></svg><span>记录</span></a
+      >
+      <a data-view="progress"
+        ><svg><use href="#i-progress" /></svg><span>进度</span></a
+      >
+      <a data-view="week"
+        ><svg><use href="#i-week" /></svg><span>一周</span></a
+      >
+      <a data-view="config"
+        ><svg><use href="#i-cfg" /></svg><span>配置</span></a
+      >
+      <a data-view="data"
+        ><svg><use href="#i-data" /></svg><span>数据</span></a
+      >
+    </nav>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

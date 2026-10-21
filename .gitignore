@@ -1,0 +1,26 @@
+# ===== KJ云学习（Study_Hub）交付仓库忽略清单 =====
+# 说明：本仓库为公开仓库，任何含口令/密钥/客户数据的文件都不得入库。
+
+# 运行时数据（SQLite 数据库、WAL、备份、日志；含账号与口令哈希）
+data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sql
+
+# 环境变量 / 虚拟环境 / 缓存
+.env
+.env.*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# 备份 / 日志 / 系统文件
+*.bak-*
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

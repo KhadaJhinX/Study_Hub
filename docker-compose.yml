@@ -1,0 +1,33 @@
+services:
+  study-hub:
+    build: .
+    image: study-hub:latest
+    container_name: study-hub
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 1.0
+    cap_drop:
+      - ALL
+    expose:
+      - "8001"
+    volumes:
+      - ./data:/app/data
+    environment:
+      TZ: Asia/Shanghai
+      STUDY_HUB_HOST: "0.0.0.0"
+      STUDY_HUB_PORT: "8001"
+      STUDY_HUB_DB: /app/data/study_hub.db
+      STUDY_HUB_ALLOW_REGISTER: "1"
+      STUDY_HUB_COOKIE_SECURE: "1"
+      # ---- 邮件服务（QQ 邮箱 SMTP）----
+      STUDY_HUB_SMTP_HOST: "smtp.qq.com"
+      STUDY_HUB_SMTP_PORT: "465"
+      STUDY_HUB_SMTP_SSL: "ssl"
+      STUDY_HUB_SMTP_USER: "1679760715@qq.com"
+      STUDY_HUB_SMTP_PASS: "eljlovgngaqqdjcd"
+      STUDY_HUB_SMTP_FROM: "KJ云学习"
+      # 1 = 注册必须邮箱验证；1 = 开放邮箱找回密码
+      STUDY_HUB_EMAIL_VERIFY: "1"
+      STUDY_HUB_RESET_EMAIL: "1"
