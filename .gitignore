@@ -24,3 +24,6 @@ __pycache__/
 Thumbs.db
 .idea/
 .vscode/
+
+# 纯 .bak 后缀的部署备份同样不入库
+*.bak

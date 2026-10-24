@@ -31,3 +31,8 @@ services:
       # 1 = 注册必须邮箱验证；1 = 开放邮箱找回密码
       STUDY_HUB_EMAIL_VERIFY: "1"
       STUDY_HUB_RESET_EMAIL: "1"
+
+networks:
+  default:
+    name: study_hub_default
+    external: true
