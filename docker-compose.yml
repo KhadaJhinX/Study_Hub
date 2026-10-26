@@ -4,6 +4,11 @@ services:
     image: study-hub:latest
     container_name: study-hub
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     security_opt:
       - no-new-privileges:true
     mem_limit: 512m
