@@ -393,14 +393,6 @@ class Store:
             ).fetchone()
         return (int(time.time()) - int(row["created_at"])) if row else 10 ** 9
 
-    def prune_email_codes(self, keep_seconds: int = 86400) -> int:
-        with self._lock:
-            cur = self._conn.execute(
-                "DELETE FROM email_codes WHERE created_at < ?",
-                (int(time.time()) - int(keep_seconds),),
-            )
-            self._conn.commit()
-            return cur.rowcount or 0
 
     # ------------------------------------------------------------------ #
     # 会话吊销（持久化到库，重启后不复活）
@@ -429,14 +421,6 @@ class Store:
             ).fetchone()
         return row is not None
 
-    def prune_revoked_sessions(self) -> int:
-        with self._lock:
-            cur = self._conn.execute(
-                "DELETE FROM revoked_sessions WHERE expires_at < ?",
-                (int(time.time()),),
-            )
-            self._conn.commit()
-        return int(cur.rowcount or 0)
 
     def list_users(self) -> list[dict]:
         with self._lock:

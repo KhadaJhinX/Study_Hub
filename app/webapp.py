@@ -360,9 +360,6 @@ class Handler(BaseHTTPRequestHandler):
     # 连接读超时：防止慢速连接长期占用线程（slowloris）
     timeout = 30
 
-    def version_string(self) -> str:
-        """覆盖默认的 ``server_version + ' ' + sys_version``，去掉 Python 版本。"""
-        return self.server_version
 
     # ---------------------------- 基础工具 ---------------------------- #
     @property
@@ -444,11 +441,6 @@ class Handler(BaseHTTPRequestHandler):
     def _fail(self, status: int, message: str):
         self._json({"ok": False, "error": message}, status)
 
-    def _redirect(self, location: str):
-        self.send_response(HTTPStatus.FOUND)
-        self.send_header("Location", location)
-        self.send_header("Content-Length", "0")
-        self.end_headers()
 
     def _user(self) -> dict | None:
         """当前会话对应的账号；没有会话、已登出或失效返回 None。"""
