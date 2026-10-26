@@ -30,8 +30,8 @@ services:
       STUDY_HUB_SMTP_HOST: "smtp.qq.com"
       STUDY_HUB_SMTP_PORT: "465"
       STUDY_HUB_SMTP_SSL: "ssl"
-      STUDY_HUB_SMTP_USER: "1679760715@qq.com"
-      STUDY_HUB_SMTP_PASS: "eljlovgngaqqdjcd"
+      STUDY_HUB_SMTP_USER: "${STUDY_HUB_SMTP_USER:-}"
+      STUDY_HUB_SMTP_PASS: "${STUDY_HUB_SMTP_PASS:-}"
       STUDY_HUB_SMTP_FROM: "KJ云学习"
       # 1 = 注册必须邮箱验证；1 = 开放邮箱找回密码
       STUDY_HUB_EMAIL_VERIFY: "1"
