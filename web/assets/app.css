@@ -1705,3 +1705,19 @@ input[type="checkbox"] {
     display: none;
   }
 }
+
+/* ---- 手机端：登录卡底部「注册一个 / 忘记密码？」的点击热区 ----
+   这两条是登录页唯一的次要动作，字号 12.5px、行内链接只有 16px 高，
+   手机上不好点。用 min-height + 负 margin 把热区抬到 32px，视觉行高不变。 */
+@media (max-width: 640px) {
+  .login-card .hint {
+    line-height: 1.9;
+  }
+  .login-card .hint a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 6px;
+    margin: -8px -4px;
+  }
+}
