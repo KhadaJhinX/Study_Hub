@@ -252,10 +252,12 @@ def main() -> int:
             "4>相差进度：0\r\n书籍"
         )
         # 账号要先建好 —— 云端所有业务接口都需要登录
+        # 注意：云端是全新库，站点未初始化，必须走 /api/auth/setup（首个用户=管理员）；
+        # /api/auth/register 会被「站点尚未初始化」守卫拒绝（403，见 app/webapp.py:846-852）。
         status, _ = call(
             cloud_base,
             "POST",
-            "/api/auth/register",
+            "/api/auth/setup",
             {"username": CLOUD_USER, "password": CLOUD_PWD},
         )
         check("云端建立账号", status == 200, str(status))
