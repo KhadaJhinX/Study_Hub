@@ -84,6 +84,18 @@ def main() -> int:
     status, data = call("GET", "/api/health")
     check("健康检查返回 200", status == 200, str(status))
     check("健康检查含版本号", bool(data.get("version")), str(data))
+    if status != 200:
+        # 这是「客户端测试」，不会自启服务。以前这里硬跑下去只会在第 154 行
+        # 抛 KeyError: 'tasks'，让人误以为是应用 bug（实为没连上服务）。
+        print()
+        print(f"无法访问 {BASE}/api/health（HTTP {status}）。")
+        print("test_api.py 针对「已启动的服务」运行，不会自行拉起服务。")
+        print("请先启动服务，再带账号运行：")
+        print("    python run.py --port 8765 &")
+        print("    python tests/test_api.py http://127.0.0.1:8765 <用户名> <口令>")
+        print("注意：站点必须已完成首次初始化（POST /api/auth/setup），"
+              "否则 /api/plan、/api/state 会被鉴权守卫挡下。")
+        return 2
 
     # 1b. 配置计划（新用户默认无任务，先写入一份带任务的计划）
     status, _ = call(
@@ -119,6 +131,13 @@ def main() -> int:
     status, data = call("GET", f"/api/state?date={DAY}")
     check("状态接口返回 200", status == 200, str(status))
     plan = data.get("plan", {})
+    if not plan.get("tasks"):
+        # 拿不到任务通常不是应用 bug，而是站点未初始化 / 未登录 / 计划为空。
+        print()
+        print("/api/state 返回的计划里没有任务（plan=" + str(plan)[:120] + "）。")
+        print("一般是站点未完成首次初始化，或当前会话未登录。")
+        print("请用「用户名 口令」两个参数运行，并先完成 POST /api/auth/setup。")
+        return 2
     names = [t["name"] for t in plan.get("tasks", [])]
     check("配置计划含两个任务", len(names) == 2, str(names))
     check("配置计划含工作/阅读类别", len(plan.get("categories", [])) == 2)
