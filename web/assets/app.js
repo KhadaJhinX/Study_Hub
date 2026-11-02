@@ -1503,7 +1503,7 @@
       '<div class="list" id="logList"><div class="empty">加载中…</div></div></div>' +
       '<p class="hint">' +
       esc(state.data.meta ? "KJ云学习 v" + state.data.meta.version : "") +
-      " · 数据与日志保存在程序的 data 目录内</p>"
+      "</p>"
     );
   }
 
