@@ -1,0 +1,34 @@
+# 统一行尾为 LF，保证 Gitee / 本地 / 服务器三方字节一致
+* text=auto eol=lf
+# 显式声明为文本
+*.py    text eol=lf
+*.css   text eol=lf
+*.js    text eol=lf
+*.md    text eol=lf
+*.sh    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.conf  text eol=lf
+*.inc   text eol=lf
+*.html  text eol=lf
+*.txt   text eol=lf
+Dockerfile      text eol=lf
+.dockerignore   text eol=lf
+.gitignore      text eol=lf
+# Windows 批处理必须保留 CRLF
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+# 二进制，不要动
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.webp  binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.zip   binary
+*.gz    binary
+*.tgz   binary
+*.db    binary
