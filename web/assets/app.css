@@ -465,6 +465,7 @@ code {
   gap: 12px;
   padding: 14px max(26px, calc((100% - 1440px) / 2));
   background: var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid var(--divider);
 }
@@ -1465,6 +1466,7 @@ input[type="checkbox"] {
     grid-template-columns: repeat(6, 1fr);
     padding: 5px 4px calc(5px + env(safe-area-inset-bottom, 0px));
     background: var(--glass);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
     backdrop-filter: saturate(180%) blur(12px);
     border-top: 1px solid var(--divider);
   }
