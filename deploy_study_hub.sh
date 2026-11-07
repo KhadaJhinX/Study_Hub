@@ -54,7 +54,7 @@ STUDY_HUB_HOST_PORT="$PORT" docker compose up -d --build
 echo "═══ 5. 健康检查 ═══"
 sleep 3
 docker compose ps
-PUBLIC_IP="${STUDY_HUB_PUBLIC_IP:-156.233.232.47}"
+PUBLIC_IP="${STUDY_HUB_PUBLIC_IP:-5.180.98.145}"
 if curl -fsS -m 5 "http://127.0.0.1:${PORT}/api/health" >/dev/null 2>&1; then
 	echo "✓ 部署成功 → http://${PUBLIC_IP}:${PORT}"
 else
